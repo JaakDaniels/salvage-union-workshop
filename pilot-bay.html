@@ -38,33 +38,20 @@
     }
   </script>
   <link rel="stylesheet" href="css/style.css">
-  <style>
-    @media print {
-      @page { size: letter portrait; margin: 0.5in; }
-      body {
-        background: #ffffff !important;
-        color: #111111 !important;
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-      .no-print { display: none !important; }
-      #print-pilot-sheet { display: block !important; }
-    }
-  </style>
 </head>
 <body class="bg-blueprint text-su-charcoal dark:text-stone-100 font-sans antialiased min-h-screen flex flex-col selection:bg-su-orange selection:text-white">
 
   <!-- Toast Notification (replaces alert) -->
-  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden bg-su-charcoal text-white border-l-4 border-su-orange px-4 py-3 rounded shadow-xl font-mono text-sm flex items-center gap-2">
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-su-charcoal text-white border-l-4 border-su-orange px-4 py-3 rounded shadow-xl font-mono text-sm flex items-center gap-2">
     <span class="text-su-orange font-bold">●</span>
     <span id="toast-msg">Copied to clipboard</span>
   </div>
 
   <!-- Top Hazard Bar -->
-  <div class="no-print hazard-stripe h-2 w-full"></div>
+  <div class="hazard-stripe h-2 w-full"></div>
 
   <!-- Sticky Navigation Header -->
-  <header class="no-print sticky top-0 z-40 bg-su-charcoal text-stone-100 border-b-2 border-su-orange shadow-lg">
+  <header class="sticky top-0 z-40 bg-su-charcoal text-stone-100 border-b-2 border-su-orange shadow-lg">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-wrap items-center justify-between py-3 gap-3">
         <!-- Brand / Logo -->
@@ -113,7 +100,7 @@
   </header>
 
   <!-- Main Content Area -->
-  <main class="no-print flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 page-fade space-y-6">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 page-fade space-y-6">
       
       <!-- Top Row: Creation Checklist + Random Pilot Generator -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -158,12 +145,9 @@
                 <h2 class="font-display font-bold text-2xl uppercase tracking-wider text-white">Random Pilot Generator</h2>
                 <p class="font-mono text-xs text-stone-400">Rolls on Official Core Manual Tables (p. 88–91)</p>
               </div>
-              <div class="flex flex-wrap gap-2">
+              <div class="flex gap-2">
                 <button id="btn-gen-pilot" class="px-4 py-2 rounded bg-su-orange hover:bg-su-orangeDark text-su-charcoal font-display font-extrabold uppercase tracking-wider text-sm shadow transition">
                   🎲 Generate All
-                </button>
-                <button id="btn-send-to-builder" class="px-3 py-2 rounded bg-su-steel hover:bg-stone-700 border border-su-orange text-su-orange font-mono text-xs uppercase transition" title="Copy rolled details into the Pilot Builder below">
-                  → Send to Builder
                 </button>
                 <button id="btn-copy-pilot" class="px-3 py-2 rounded bg-su-steel hover:bg-stone-700 border border-stone-600 text-stone-200 font-mono text-xs uppercase transition">
                   Copy
@@ -178,19 +162,55 @@
         </div>
       </div>
 
-      <!-- Pilot Builder & Save/Export -->
-      <section id="pilot-builder" class="bg-su-card dark:bg-su-charcoal border-2 border-su-orange rounded-lg p-5 shadow-md space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-su-orange pb-3">
+      <!-- Pilot Classes Explorer -->
+      <div class="bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-su-orange pb-3 mb-4">
           <div>
-            <h2 class="font-display font-bold text-2xl uppercase tracking-wider">Pilot Builder &amp; Sheet</h2>
-            <p class="text-xs text-stone-500 dark:text-stone-400">Create a Tech 1 Starting Pilot (Core Rules p. 18–25) // Save to JSON or Print to PDF</p>
+            <h2 class="font-display font-bold text-2xl uppercase tracking-wider">Pilot Classes Explorer</h2>
+            <p class="text-xs text-stone-500 dark:text-stone-400">6 Core Classes &amp; 5 Hybrid Classes // Click a class to inspect Ability Trees</p>
+          </div>
+          <div class="flex gap-1 bg-stone-200 dark:bg-stone-800 p-1 rounded">
+            <button id="class-tab-core" class="px-3 py-1 rounded font-display font-bold uppercase text-sm bg-su-orange text-su-charcoal">Core Classes (6)</button>
+            <button id="class-tab-hybrid" class="px-3 py-1 rounded font-display font-bold uppercase text-sm text-stone-600 dark:text-stone-300 hover:text-su-charcoal dark:hover:text-white">Hybrid Classes (5)</button>
+          </div>
+        </div>
+
+        <!-- Class Selector Pills -->
+        <div id="class-pills" class="flex flex-wrap gap-2 mb-5"></div>
+
+        <!-- Class Detail View -->
+        <div id="class-detail" class="space-y-4"></div>
+      </div>
+
+      <!-- Pilot Equipment Catalog -->
+      <div class="bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-su-orange pb-3 mb-4">
+          <div>
+            <h2 class="font-display font-bold text-2xl uppercase tracking-wider">Pilot Equipment Catalog</h2>
+            <p class="text-xs text-stone-500 dark:text-stone-400">Tech Levels 1–6 (p. 78–87)</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-builder-reset" type="button" class="px-3 py-1.5 rounded bg-stone-200 dark:bg-stone-800 hover:bg-stone-300 dark:hover:bg-stone-700 border border-su-border dark:border-stone-600 text-xs font-mono uppercase transition">
-              Reset
-            </button>
-            <label for="input-load-pilot-json" class="cursor-pointer px-3 py-1.5 rounded bg-stone-200 dark:bg-stone-800 hover:bg-stone-300 dark:hover:bg-stone-700 border border-su-border dark:border-stone-600 text-xs font-mono uppercase transition">
-              Load JSON
-            </label>
-            <input id="input-load-pilot-json" type="file" accept=".json,application/json" class="hidden">
-            <button id="btn-save-pilot-json" type="button" class="px-
+            <input id="equip-search" type="text" placeholder="Search equipment..." class="px-3 py-1.5 rounded border border-su-border dark:border-stone-600 bg-white dark:bg-stone-900 text-sm focus:outline-none focus:border-su-orange">
+            <div id="equip-tech-filters" class="flex flex-wrap gap-1"></div>
+          </div>
+        </div>
+        <div id="equip-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+    
+  </main>
+
+  <!-- Attribution Footer -->
+  <footer class="bg-su-charcoal text-stone-400 border-t-2 border-su-orange mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono">
+      <p>Based on <strong>Salvage Union Workshop Manual</strong> &copy; 2023 Leyline Press Ltd. (Aled Lawlor &amp; Panayiotis Lines).</p>
+      <p>Uses material from the Quest Creators Resource (CC BY 4.0).</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pilot.js"></script>
+</body>
+</html>
