@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SALVAGE UNION // Setting & Safety</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Barlow Condensed, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            su: {
+              orange: '#E8652B',
+              orangeDark: '#C84E1A',
+              parchment: '#F4F0E8',
+              card: '#FAF8F3',
+              charcoal: '#1B1D1F',
+              steel: '#2A2E32',
+              rust: '#9A3B1B',
+              amber: '#D97706',
+              border: '#D5CEC0'
+            }
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'Impact', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-blueprint text-su-charcoal dark:text-stone-100 font-sans antialiased min-h-screen flex flex-col selection:bg-su-orange selection:text-white">
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-su-charcoal text-white border-l-4 border-su-orange px-4 py-3 rounded shadow-xl font-mono text-sm flex items-center gap-2">
+    <span class="text-su-orange font-bold">●</span>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <!-- Top Hazard Bar -->
+  <div class="hazard-stripe h-2 w-full"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-su-charcoal text-stone-100 border-b-2 border-su-orange shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <!-- Brand / Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded bg-su-orange flex items-center justify-center font-display font-extrabold text-xl text-su-charcoal tracking-tighter shadow-inner">
+            SU
+          </div>
+          <div>
+            <h1 class="font-display font-extrabold text-2xl sm:text-3xl tracking-wider leading-none uppercase text-white group-hover:text-su-orange transition">
+              Salvage Union
+            </h1>
+            <p class="font-mono text-[10px] sm:text-xs text-su-orange tracking-widest uppercase">
+              Workshop Manual // Core Rules Ref &amp; Builder
+            </p>
+          </div>
+        </a>
+
+        <!-- Theme Toggle -->
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle" class="px-3 py-1.5 rounded bg-su-steel hover:bg-stone-700 border border-stone-600 text-xs font-mono uppercase tracking-wider text-stone-200 transition flex items-center gap-1.5" title="Toggle Workshop Light / Dark Mode">
+            <span id="theme-icon">☀</span>
+            <span id="theme-label" class="hidden sm:inline">Dark Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex overflow-x-auto gap-1 pb-2 -mx-1 px-1 no-scrollbar" aria-label="Main Sections">
+        <a href="index.html" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-transparent text-stone-300 hover:text-white hover:bg-su-steel">
+          1. Quick Ref &amp; Roller
+        </a>
+        <a href="pilot-bay.html" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-transparent text-stone-300 hover:text-white hover:bg-su-steel">
+          2. Pilot Bay
+        </a>
+        <a href="mech-workshop.html" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-transparent text-stone-300 hover:text-white hover:bg-su-steel">
+          3. Mech Workshop
+        </a>
+        <a href="systems-modules.html" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-transparent text-stone-300 hover:text-white hover:bg-su-steel">
+          4. Systems &amp; Modules
+        </a>
+        <a href="setting-safety.html" aria-current="page" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-su-orange bg-su-orange text-su-charcoal">
+          5. Setting &amp; Safety
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 page-fade space-y-6">
+      
+      <!-- Setting Pillars -->
+      <div class="bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-5 shadow-sm">
+        <div class="flex justify-between items-center border-b-2 border-su-orange pb-2 mb-4">
+          <h2 class="font-display font-bold text-2xl uppercase tracking-wider">The World of Salvage Union</h2>
+          <span class="font-mono text-xs text-stone-500">p. 9–11</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+          <div class="p-3.5 rounded bg-stone-100 dark:bg-stone-800/80 border-l-4 border-su-orange">
+            <h3 class="font-display font-bold uppercase text-base mb-1">1. The World is Scarred</h3>
+            <p class="text-xs text-stone-600 dark:text-stone-300">Slow entropy—global warming, pollution, nuclear fallout, and corporate wars—reduced Earth to radiation storms, blacked-out skies, and endless rusting desert.</p>
+          </div>
+          <div class="p-3.5 rounded bg-stone-100 dark:bg-stone-800/80 border-l-4 border-su-orange">
+            <h3 class="font-display font-bold uppercase text-base mb-1">2. Mechs are Commonplace</h3>
+            <p class="text-xs text-stone-600 dark:text-stone-300">Powered by self-sustaining nuclear reactors, bipedal, quadrupedal, hover, and tunnelling Mechs are as normal as cars—used for farming, mining, salvage, and warfare.</p>
+          </div>
+          <div class="p-3.5 rounded bg-stone-100 dark:bg-stone-800/80 border-l-4 border-su-orange">
+            <h3 class="font-display font-bold uppercase text-base mb-1">3. Corpos Dominate</h3>
+            <p class="text-xs text-stone-600 dark:text-stone-300">Mega-corporations rule from walled arcologies (Arcos). Citizens live in perpetual debt-bondage while the top 1% enjoy gross luxury. Never forget: the corpos are the enemy.</p>
+          </div>
+          <div class="p-3.5 rounded bg-stone-100 dark:bg-stone-800/80 border-l-4 border-su-orange">
+            <h3 class="font-display font-bold uppercase text-base mb-1">4. The Salvage Unions Resist</h3>
+            <p class="text-xs text-stone-600 dark:text-stone-300">Free, communal walking settlements called Union Crawlers roam the wastes. Resources are shared: <em>"From each according to their ability, to each according to their needs."</em></p>
+          </div>
+          <div class="p-3.5 rounded bg-stone-100 dark:bg-stone-800/80 border-l-4 border-su-orange">
+            <h3 class="font-display font-bold uppercase text-base mb-1">5. Wasters Eke Out a Life</h3>
+            <p class="text-xs text-stone-600 dark:text-stone-300">Wastelanders live in small, static, vulnerable settlements outside the arcos. Mostly ordinary folk trying to survive, relying on scarce Mechs for travel and salvage.</p>
+          </div>
+          <div class="p-3.5 rounded bg-stone-100 dark:bg-stone-800/80 border-l-4 border-su-orange">
+            <h3 class="font-display font-bold uppercase text-base mb-1">6. Ripe for Exploration</h3>
+            <p class="text-xs text-stone-600 dark:text-stone-300">Buried remnants of the old world lie across mountain ranges, rad-soaked deserts, battlefields, and ruined cities—guarded by raiders, mercs, and mutants.</p>
+          </div>
+          <div class="p-3.5 rounded bg-stone-100 dark:bg-stone-800/80 border-l-4 border-su-orange">
+            <h3 class="font-display font-bold uppercase text-base mb-1">7. Bio-Titans Roam</h3>
+            <p class="text-xs text-stone-600 dark:text-stone-300">Behemoth amalgamations of flesh and machine prowling the deep wastes. Terrifyingly lethal, yet their Bio-Salvage is prized for unique bio-tech and trade.</p>
+          </div>
+          <div class="p-3.5 rounded bg-stone-100 dark:bg-stone-800/80 border-l-4 border-su-orange">
+            <h3 class="font-display font-bold uppercase text-base mb-1">8. The Meld Lurk</h3>
+            <p class="text-xs text-stone-600 dark:text-stone-300">An alien nanite hive-mind seeking fusion with flesh and metal. Inert Meld looks like dust; Active Meld Nanites are worth Tech 6 Scrap—and dangerously alive.</p>
+          </div>
+          <div class="p-3.5 rounded bg-stone-100 dark:bg-stone-800/80 border-l-4 border-emerald-500">
+            <h3 class="font-display font-bold uppercase text-base mb-1">9. There is Hope</h3>
+            <p class="text-xs text-stone-600 dark:text-stone-300">Though the world has fallen, humanity can rebuild. Salvagers restore what was lost, welcome wastelanders into the fold, and offer a free alternative to corpo rule.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Union Crawler & Safety Protocols -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        
+        <!-- Union Crawler Creation Overview -->
+        <div class="bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-5 shadow-sm">
+          <div class="flex justify-between items-center border-b-2 border-su-orange pb-2 mb-4">
+            <h2 class="font-display font-bold text-2xl uppercase tracking-wider">Union Crawler Creation</h2>
+            <span class="font-mono text-xs text-stone-500">p. 212–218</span>
+          </div>
+          <ol class="space-y-2.5 text-sm list-decimal list-inside mb-4">
+            <li><strong>Choose a Crawler Type:</strong> Augmented, Battle, Engineering, Exploratory, or Trade Caravan (grants unique Ability &amp; special NPC).</li>
+            <li><strong>Note Crawler Stats:</strong> Starts at Tech 1 (Hamlet Crawler: <strong>20 SP</strong>, Upkeep <strong>5&times; T1 Scrap</strong>, Upgrade <strong>30&times; T1 Scrap</strong>, Pop 100–500).</li>
+            <li><strong>Choose a Weapons System:</strong> Mount 1 Tech 1 Weapons System in the Armament Bay (Battle Crawlers mount 2).</li>
+            <li><strong>Name the Bay NPCs:</strong> Each Bay (Command, Mech, Storage, Armament, Crafting, Trading, Med, Pilot, Armoury, Cantina) has a lead NPC with <strong>4 HP</strong>, Background, Keepsake &amp; Motto.</li>
+            <li><strong>Name &amp; Number:</strong> Give your Crawler a unique tag, e.g., <em>Crawler #132 'Tin Lizzy'</em>.</li>
+          </ol>
+        </div>
+
+        <!-- Safety Protocols -->
+        <div class="bg-su-charcoal text-stone-100 border-2 border-red-500/80 rounded-lg p-5 shadow-xl">
+          <div class="flex justify-between items-center border-b border-stone-700 pb-2 mb-4">
+            <h2 class="font-display font-bold text-2xl uppercase tracking-wider text-red-400">Safety Protocols</h2>
+            <span class="font-mono text-xs text-stone-400">p. 12–13</span>
+          </div>
+          <p class="text-xs text-stone-300 mb-4">Salvage Union explores mature post-apocalyptic themes. Play is cooperative and fun—no one should be forced to engage with distressing content.</p>
+          <div class="space-y-3 text-sm">
+            <div class="p-3 rounded bg-stone-900 border-l-4 border-red-500">
+              <h3 class="font-display font-bold uppercase text-red-400">Out of Bounds</h3>
+              <p class="text-xs text-stone-300">Hard limits for the table. Any player or Mediator may specify content that will <strong>never</strong> be used or discussed in the game.</p>
+            </div>
+            <div class="p-3 rounded bg-stone-900 border-l-4 border-amber-500">
+              <h3 class="font-display font-bold uppercase text-amber-400">Off Camera</h3>
+              <p class="text-xs text-stone-300">Topics that may exist in the world, but are never detailed—referenced only indirectly, metaphorically, or fade-to-black.</p>
+            </div>
+            <div class="p-3 rounded bg-stone-900 border-l-4 border-su-orange">
+              <h3 class="font-display font-bold uppercase text-su-orange">The Stop Sign</h3>
+              <p class="text-xs text-stone-300">Use a verbal cue, gesture, or card at <strong>any time</strong> to pause the game if uncomfortable. <strong>No justification is ever needed.</strong> Pause, check in out of character, and adjust boundaries.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    
+  </main>
+
+  <!-- Attribution Footer -->
+  <footer class="bg-su-charcoal text-stone-400 border-t-2 border-su-orange mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono">
+      <p>Based on <strong>Salvage Union Workshop Manual</strong> &copy; 2023 Leyline Press Ltd. (Aled Lawlor &amp; Panayiotis Lines).</p>
+      <p>Uses material from the Quest Creators Resource (CC BY 4.0).</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/common.js"></script>
+</body>
+</html>

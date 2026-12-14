@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SALVAGE UNION // Systems & Modules</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Barlow Condensed, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            su: {
+              orange: '#E8652B',
+              orangeDark: '#C84E1A',
+              parchment: '#F4F0E8',
+              card: '#FAF8F3',
+              charcoal: '#1B1D1F',
+              steel: '#2A2E32',
+              rust: '#9A3B1B',
+              amber: '#D97706',
+              border: '#D5CEC0'
+            }
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'Impact', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-blueprint text-su-charcoal dark:text-stone-100 font-sans antialiased min-h-screen flex flex-col selection:bg-su-orange selection:text-white">
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-su-charcoal text-white border-l-4 border-su-orange px-4 py-3 rounded shadow-xl font-mono text-sm flex items-center gap-2">
+    <span class="text-su-orange font-bold">●</span>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <!-- Top Hazard Bar -->
+  <div class="hazard-stripe h-2 w-full"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-su-charcoal text-stone-100 border-b-2 border-su-orange shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <!-- Brand / Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded bg-su-orange flex items-center justify-center font-display font-extrabold text-xl text-su-charcoal tracking-tighter shadow-inner">
+            SU
+          </div>
+          <div>
+            <h1 class="font-display font-extrabold text-2xl sm:text-3xl tracking-wider leading-none uppercase text-white group-hover:text-su-orange transition">
+              Salvage Union
+            </h1>
+            <p class="font-mono text-[10px] sm:text-xs text-su-orange tracking-widest uppercase">
+              Workshop Manual // Core Rules Ref &amp; Builder
+            </p>
+          </div>
+        </a>
+
+        <!-- Theme Toggle -->
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle" class="px-3 py-1.5 rounded bg-su-steel hover:bg-stone-700 border border-stone-600 text-xs font-mono uppercase tracking-wider text-stone-200 transition flex items-center gap-1.5" title="Toggle Workshop Light / Dark Mode">
+            <span id="theme-icon">☀</span>
+            <span id="theme-label" class="hidden sm:inline">Dark Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex overflow-x-auto gap-1 pb-2 -mx-1 px-1 no-scrollbar" aria-label="Main Sections">
+        <a href="index.html" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-transparent text-stone-300 hover:text-white hover:bg-su-steel">
+          1. Quick Ref &amp; Roller
+        </a>
+        <a href="pilot-bay.html" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-transparent text-stone-300 hover:text-white hover:bg-su-steel">
+          2. Pilot Bay
+        </a>
+        <a href="mech-workshop.html" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-transparent text-stone-300 hover:text-white hover:bg-su-steel">
+          3. Mech Workshop
+        </a>
+        <a href="systems-modules.html" aria-current="page" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-su-orange bg-su-orange text-su-charcoal">
+          4. Systems &amp; Modules
+        </a>
+        <a href="setting-safety.html" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-transparent text-stone-300 hover:text-white hover:bg-su-steel">
+          5. Setting &amp; Safety
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 page-fade space-y-6">
+      <div class="bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-su-orange pb-3 mb-4">
+          <div class="flex items-center gap-3">
+            <h2 class="font-display font-bold text-2xl uppercase tracking-wider">Systems &amp; Modules Catalog</h2>
+            <div class="flex gap-1 bg-stone-200 dark:bg-stone-800 p-1 rounded">
+              <button id="sm-toggle-sys" class="px-3 py-1 rounded font-display font-bold uppercase text-sm bg-su-orange text-su-charcoal">Mech Systems</button>
+              <button id="sm-toggle-mod" class="px-3 py-1 rounded font-display font-bold uppercase text-sm text-stone-600 dark:text-stone-300 hover:text-su-charcoal dark:hover:text-white">Mech Modules</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="sm-search" type="text" placeholder="Search name, trait, effect..." class="px-3 py-1.5 rounded border border-su-border dark:border-stone-600 bg-white dark:bg-stone-900 text-sm focus:outline-none focus:border-su-orange w-56">
+            <div id="sm-tech-filters" class="flex flex-wrap gap-1"></div>
+          </div>
+        </div>
+
+        <div id="sm-count" class="font-mono text-xs text-stone-500 mb-3"></div>
+        <div id="sm-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+      </div>
+    
+  </main>
+
+  <!-- Attribution Footer -->
+  <footer class="bg-su-charcoal text-stone-400 border-t-2 border-su-orange mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono">
+      <p>Based on <strong>Salvage Union Workshop Manual</strong> &copy; 2023 Leyline Press Ltd. (Aled Lawlor &amp; Panayiotis Lines).</p>
+      <p>Uses material from the Quest Creators Resource (CC BY 4.0).</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/sysmod.js"></script>
+</body>
+</html>

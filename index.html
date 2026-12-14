@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SALVAGE UNION // Quick Ref & Roller</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Barlow Condensed, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            su: {
+              orange: '#E8652B',
+              orangeDark: '#C84E1A',
+              parchment: '#F4F0E8',
+              card: '#FAF8F3',
+              charcoal: '#1B1D1F',
+              steel: '#2A2E32',
+              rust: '#9A3B1B',
+              amber: '#D97706',
+              border: '#D5CEC0'
+            }
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'Impact', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-blueprint text-su-charcoal dark:text-stone-100 font-sans antialiased min-h-screen flex flex-col selection:bg-su-orange selection:text-white">
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-su-charcoal text-white border-l-4 border-su-orange px-4 py-3 rounded shadow-xl font-mono text-sm flex items-center gap-2">
+    <span class="text-su-orange font-bold">●</span>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <!-- Top Hazard Bar -->
+  <div class="hazard-stripe h-2 w-full"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-su-charcoal text-stone-100 border-b-2 border-su-orange shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <!-- Brand / Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded bg-su-orange flex items-center justify-center font-display font-extrabold text-xl text-su-charcoal tracking-tighter shadow-inner">
+            SU
+          </div>
+          <div>
+            <h1 class="font-display font-extrabold text-2xl sm:text-3xl tracking-wider leading-none uppercase text-white group-hover:text-su-orange transition">
+              Salvage Union
+            </h1>
+            <p class="font-mono text-[10px] sm:text-xs text-su-orange tracking-widest uppercase">
+              Workshop Manual // Core Rules Ref &amp; Builder
+            </p>
+          </div>
+        </a>
+
+        <!-- Theme Toggle -->
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle" class="px-3 py-1.5 rounded bg-su-steel hover:bg-stone-700 border border-stone-600 text-xs font-mono uppercase tracking-wider text-stone-200 transition flex items-center gap-1.5" title="Toggle Workshop Light / Dark Mode">
+            <span id="theme-icon">☀</span>
+            <span id="theme-label" class="hidden sm:inline">Dark Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex overflow-x-auto gap-1 pb-2 -mx-1 px-1 no-scrollbar" aria-label="Main Sections">
+        <a href="index.html" aria-current="page" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-su-orange bg-su-orange text-su-charcoal">
+          1. Quick Ref &amp; Roller
+        </a>
+        <a href="pilot-bay.html" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-transparent text-stone-300 hover:text-white hover:bg-su-steel">
+          2. Pilot Bay
+        </a>
+        <a href="mech-workshop.html" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-transparent text-stone-300 hover:text-white hover:bg-su-steel">
+          3. Mech Workshop
+        </a>
+        <a href="systems-modules.html" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-transparent text-stone-300 hover:text-white hover:bg-su-steel">
+          4. Systems &amp; Modules
+        </a>
+        <a href="setting-safety.html" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-transparent text-stone-300 hover:text-white hover:bg-su-steel">
+          5. Setting &amp; Safety
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 page-fade space-y-6">
+      
+      <!-- Interactive d20 & Push Simulator -->
+      <div class="bg-su-charcoal text-stone-100 rounded-lg border-2 border-su-orange shadow-xl overflow-hidden">
+        <div class="bg-su-steel px-5 py-3 border-b border-stone-700 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-su-orange animate-pulse"></span>
+            <h2 class="font-display font-bold text-xl uppercase tracking-wider">Core Mechanic &amp; Reactor Push Simulator</h2>
+          </div>
+          <span class="font-mono text-xs text-stone-400">p. 232–235 // 1d20 Open Roll</span>
+        </div>
+
+        <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Controls & Die Display -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center gap-4">
+              <div id="die-box" class="w-24 h-24 rounded-lg bg-stone-900 border-2 border-su-orange flex flex-col items-center justify-center shadow-inner shrink-0">
+                <span class="font-mono text-[10px] uppercase text-stone-400">d20</span>
+                <span id="die-value" class="font-display font-extrabold text-5xl text-white">--</span>
+              </div>
+
+              <div class="flex-1 min-w-[200px] space-y-2">
+                <div id="roll-badge" class="inline-block px-3 py-1 rounded font-display font-bold uppercase tracking-wider text-sm bg-stone-800 text-stone-300 border border-stone-600">
+                  Awaiting Roll
+                </div>
+                <p id="roll-desc" class="text-sm text-stone-300 leading-relaxed">
+                  Click <strong>Roll d20</strong> to resolve an uncertain action or attack. Mechs may <strong>Push</strong> once per roll (+2 Heat &amp; Heat Check).
+                </p>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button id="btn-roll" class="px-5 py-2.5 rounded bg-su-orange hover:bg-su-orangeDark text-su-charcoal font-display font-extrabold uppercase tracking-wider text-lg shadow transition flex items-center gap-2">
+                <span>🎲</span> Roll d20
+              </button>
+              <button id="btn-push" disabled class="px-5 py-2.5 rounded bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-display font-extrabold uppercase tracking-wider text-lg shadow transition flex items-center gap-2">
+                <span>🔥</span> Push Reactor (+2 Heat)
+              </button>
+              <button id="btn-heat-check" class="px-4 py-2.5 rounded bg-su-steel hover:bg-stone-700 border border-stone-600 text-stone-200 font-mono text-xs uppercase tracking-wider transition">
+                Manual Heat Check
+              </button>
+            </div>
+
+            <!-- Heat Tracker -->
+            <div class="bg-stone-900/80 border border-stone-700 rounded-lg p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="font-display font-bold uppercase tracking-wider text-sm text-su-orange">Mech Reactor Heat Tracker</span>
+                <div class="flex items-center gap-3 font-mono text-xs">
+                  <label class="flex items-center gap-1.5">
+                    <span class="text-stone-400">Heat:</span>
+                    <input id="input-heat" type="number" min="0" max="30" value="0" class="w-14 bg-stone-800 border border-stone-600 rounded px-2 py-1 text-white text-center font-bold">
+                  </label>
+                  <label class="flex items-center gap-1.5">
+                    <span class="text-stone-400">Cap:</span>
+                    <input id="input-heat-cap" type="number" min="1" max="30" value="8" class="w-14 bg-stone-800 border border-stone-600 rounded px-2 py-1 text-white text-center font-bold">
+                  </label>
+                  <button id="btn-vent-heat" class="px-2.5 py-1 rounded bg-sky-700 hover:bg-sky-600 text-white uppercase text-[11px] font-bold">Vent (0)</button>
+                </div>
+              </div>
+              <div class="w-full h-3 bg-stone-800 rounded-full overflow-hidden border border-stone-700">
+                <div id="heat-bar" class="h-full bg-gradient-to-r from-amber-500 to-red-600 transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div id="heat-check-output" class="hidden rounded p-3 text-xs font-mono border"></div>
+            </div>
+          </div>
+
+          <!-- Right: Core Mechanic Table & Push Order -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-stone-900/70 rounded-lg border border-stone-700 p-4">
+              <h3 class="font-display font-bold uppercase tracking-wider text-su-orange text-sm mb-2">Core Mechanic Table (p. 232)</h3>
+              <ul class="space-y-1.5 text-xs">
+                <li class="flex gap-2"><span class="font-mono font-bold text-emerald-400 w-12 shrink-0">20</span><span><strong>Nailed It!</strong> Outstanding success + bonus (Attack: bonus or 2× DMG).</span></li>
+                <li class="flex gap-2"><span class="font-mono font-bold text-sky-400 w-12 shrink-0">11–19</span><span><strong>Success:</strong> Succeed without compromise (Attack: normal DMG).</span></li>
+                <li class="flex gap-2"><span class="font-mono font-bold text-amber-400 w-12 shrink-0">6–10</span><span><strong>Tough Choice:</strong> Success with consequences OR Failure without extra consequences.</span></li>
+                <li class="flex gap-2"><span class="font-mono font-bold text-orange-400 w-12 shrink-0">2–5</span><span><strong>Failure:</strong> Face a setback. Attacks miss target.</span></li>
+                <li class="flex gap-2"><span class="font-mono font-bold text-red-400 w-12 shrink-0">1</span><span><strong>Cascade Failure:</strong> Severe setback. Attacks miss + suffer setback.</span></li>
+              </ul>
+            </div>
+
+            <div class="bg-stone-900/70 rounded-lg border border-stone-700 p-4">
+              <h3 class="font-display font-bold uppercase tracking-wider text-su-orange text-sm mb-2">5-Step Push Order (p. 233–234)</h3>
+              <ol class="list-decimal list-inside space-y-1 text-xs text-stone-300">
+                <li>Roll the die.</li>
+                <li>Decide to Push <em>before</em> Mediator describes consequences; re-roll &amp; accept 2nd result.</li>
+                <li>Resolve all effects of the roll.</li>
+                <li>Increase Heat by +2 (cannot exceed Heat Cap) and roll Heat Check (d20 &le; Heat fails; 20 always passes).</li>
+                <li>If Heat Check fails, roll on the <strong>Reactor Overload Table</strong>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Core Reference Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        
+        <!-- Action Types -->
+        <div class="bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-4 shadow-sm">
+          <div class="flex justify-between items-center border-b border-su-border dark:border-stone-700 pb-2 mb-3">
+            <h3 class="font-display font-bold text-lg uppercase tracking-wider text-su-orange">Action Types</h3>
+            <span class="font-mono text-xs text-stone-500">p. 237</span>
+          </div>
+          <p class="text-xs mb-2 font-semibold">On your turn: <span class="text-su-orange">Move + 1 Turn Action</span>. Anytime: any number of Free Actions or Reactions.</p>
+          <ul class="space-y-1 text-xs font-mono">
+            <li class="flex justify-between"><span>REACTION</span><span class="text-stone-500 dark:text-stone-400">Instant (&lt;10s)</span></li>
+            <li class="flex justify-between"><span>FREE</span><span class="text-stone-500 dark:text-stone-400">Instant</span></li>
+            <li class="flex justify-between"><span>TURN</span><span class="text-stone-500 dark:text-stone-400">1 Minute</span></li>
+            <li class="flex justify-between"><span>SHORT</span><span class="text-stone-500 dark:text-stone-400">10 Minutes</span></li>
+            <li class="flex justify-between"><span>LONG</span><span class="text-stone-500 dark:text-stone-400">1 Hour</span></li>
+            <li class="flex justify-between"><span>DOWNTIME</span><span class="text-stone-500 dark:text-stone-400">1 Week</span></li>
+          </ul>
+        </div>
+
+        <!-- Distances -->
+        <div class="bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-4 shadow-sm">
+          <div class="flex justify-between items-center border-b border-su-border dark:border-stone-700 pb-2 mb-3">
+            <h3 class="font-display font-bold text-lg uppercase tracking-wider text-su-orange">Distances &amp; Range</h3>
+            <span class="font-mono text-xs text-stone-500">p. 237</span>
+          </div>
+          <ul class="space-y-2 text-xs">
+            <li><strong class="font-mono text-su-orange">CLOSE:</strong> Within melee reach or short-range weapons (.50 Cal, Red Laser). Can circle target.</li>
+            <li><strong class="font-mono text-su-orange">MEDIUM:</strong> Clearly see &amp; identify target. Standard weapons (30mm Autocannon, Green Laser).</li>
+            <li><strong class="font-mono text-su-orange">LONG:</strong> Rough outline visible. Long-range weapons (Missile Pods, Blue Mining Laser).</li>
+            <li><strong class="font-mono text-su-orange">FAR:</strong> Silhouette on horizon. Specialised weapons only (Rail Rifle, N15 Fat Boy).</li>
+          </ul>
+        </div>
+
+        <!-- Damage Conversion -->
+        <div class="bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-4 shadow-sm">
+          <div class="flex justify-between items-center border-b border-su-border dark:border-stone-700 pb-2 mb-3">
+            <h3 class="font-display font-bold text-lg uppercase tracking-wider text-su-orange">Damage Conversion</h3>
+            <span class="font-mono text-xs text-stone-500">p. 239–241</span>
+          </div>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-2 rounded bg-stone-100 dark:bg-stone-800 border-l-2 border-su-orange">
+              <strong class="uppercase font-mono">Mechs (SP):</strong> HP weapons deal <strong>&frac12; DMG</strong> (round down). At <strong>0 SP</strong>, roll Critical Damage Table. Restored in Crawler Mech Bay.
+            </div>
+            <div class="p-2 rounded bg-stone-100 dark:bg-stone-800 border-l-2 border-red-500">
+              <strong class="uppercase font-mono">Pilots (HP):</strong> SP weapons deal <strong>2&times; DMG</strong>. At <strong>0 HP</strong>, roll Critical Injury Table. Restored in Crawler Med Bay (Minor T3–4, Major T5–6).
+            </div>
+          </div>
+        </div>
+
+        <!-- Activating & Shutting Down -->
+        <div class="bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-4 shadow-sm">
+          <div class="flex justify-between items-center border-b border-su-border dark:border-stone-700 pb-2 mb-3">
+            <h3 class="font-display font-bold text-lg uppercase tracking-wider text-su-orange">Activating &amp; Shutdown</h3>
+            <span class="font-mono text-xs text-stone-500">p. 238</span>
+          </div>
+          <ul class="space-y-1.5 text-xs list-disc list-inside">
+            <li><strong>Power Up / Shutdown:</strong> Turn Action (boots up at start of next turn).</li>
+            <li><strong>Venting Heat:</strong> Shutdown for <strong>1 Hour (Long Action)</strong> removes all Heat.</li>
+            <li><strong>Vulnerable:</strong> A Shutdown Mech takes <strong>2&times; DMG</strong> from attacks.</li>
+            <li><strong>Embark / Disembark:</strong> Turn Action (or Movement). Reaction if using an <em>Escape</em> System.</li>
+          </ul>
+        </div>
+
+        <!-- Conditions & Scrap -->
+        <div class="bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-4 shadow-sm">
+          <div class="flex justify-between items-center border-b border-su-border dark:border-stone-700 pb-2 mb-3">
+            <h3 class="font-display font-bold text-lg uppercase tracking-wider text-su-orange">Conditions &amp; Scrap</h3>
+            <span class="font-mono text-xs text-stone-500">p. 244–245</span>
+          </div>
+          <ul class="space-y-1.5 text-xs">
+            <li><span class="font-mono font-bold text-emerald-600 dark:text-emerald-400">INTACT:</span> Fully working order.</li>
+            <li><span class="font-mono font-bold text-amber-600 dark:text-amber-400">DAMAGED:</span> Inoperable; repair with Scrap (&frac12; SV) or in Mech Bay.</li>
+            <li><span class="font-mono font-bold text-red-600 dark:text-red-400">DESTROYED:</span> Unusable, unrepairable, unsalvageable.</li>
+            <li class="pt-1 border-t border-su-border dark:border-stone-700"><strong>Scrap Value:</strong> 1 Scrap = 1 Cargo (3 Pilot Slots). Value scales by Tech Level (e.g., <strong>2&times; T6 = 12&times; T1</strong>).</li>
+          </ul>
+        </div>
+
+        <!-- Map Movement -->
+        <div class="bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-4 shadow-sm">
+          <div class="flex justify-between items-center border-b border-su-border dark:border-stone-700 pb-2 mb-3">
+            <h3 class="font-display font-bold text-lg uppercase tracking-wider text-su-orange">Map Movement</h3>
+            <span class="font-mono text-xs text-stone-500">p. 263</span>
+          </div>
+          <table class="w-full text-xs font-mono">
+            <thead>
+              <tr class="text-left text-stone-500 border-b border-su-border dark:border-stone-700">
+                <th class="pb-1">Map Scale</th>
+                <th class="pb-1">Crawler / Pilot</th>
+                <th class="pb-1">Mech</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-su-border/50 dark:divide-stone-800">
+              <tr><td class="py-1.5 font-bold">Campaign</td><td>1 pt / Week</td><td>1 pt / Day</td></tr>
+              <tr><td class="py-1.5 font-bold">Region</td><td>1 pt / Day</td><td>1 pt / Hour</td></tr>
+              <tr><td class="py-1.5 font-bold">Area</td><td>1 pt / Hour</td><td>1 pt / 10 Mins</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tech Levels 1-6 -->
+        <div class="bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-4 shadow-sm md:col-span-2 lg:col-span-1">
+          <div class="flex justify-between items-center border-b border-su-border dark:border-stone-700 pb-2 mb-3">
+            <h3 class="font-display font-bold text-lg uppercase tracking-wider text-su-orange">Tech Levels (T1–T6)</h3>
+          </div>
+          <ul class="space-y-1 text-xs">
+            <li><span class="font-mono font-bold text-su-orange">T1:</span> Basic industrial, antique, obsolete, or scrap-built.</li>
+            <li><span class="font-mono font-bold text-su-orange">T2:</span> Core industrial machines, standard mechanisms &amp; weapons.</li>
+            <li><span class="font-mono font-bold text-su-orange">T3:</span> Basic military grade, refined electronics &amp; precision gear.</li>
+            <li><span class="font-mono font-bold text-su-orange">T4:</span> Military grade weaponry, specialised industrial, high-tech.</li>
+            <li><span class="font-mono font-bold text-su-orange">T5:</span> Corpo mil-tech grade, very best in the field.</li>
+            <li><span class="font-mono font-bold text-su-orange">T6:</span> State-of-the-art, secret X-projects, Bio &amp; Nanite tech.</li>
+          </ul>
+        </div>
+
+        <!-- Tough Choice Examples -->
+        <div class="bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-4 shadow-sm">
+          <div class="flex justify-between items-center border-b border-su-border dark:border-stone-700 pb-2 mb-3">
+            <h3 class="font-display font-bold text-lg uppercase tracking-wider text-su-orange">Tough Choice Examples</h3>
+            <span class="font-mono text-xs text-stone-500">p. 254</span>
+          </div>
+          <p class="text-xs mb-2"><strong>Default Combat:</strong> Deal &frac12; DMG OR take 2 SP/HP DMG &amp; deal full.<br><strong>Default Out of Combat:</strong> Gain +2 Heat to succeed OR fail.</p>
+          <ul class="text-xs space-y-1 list-disc list-inside text-stone-600 dark:text-stone-300">
+            <li>Hit, but damage a System or Module on your Mech.</li>
+            <li>Hit, but an enemy gets a free attack against you.</li>
+            <li>Hit, but activate weapon downside or gain extra Heat / Heat Check.</li>
+            <li>Succeed, but spend additional EP.</li>
+            <li>Betray a friend, make an enemy, or save only one wastelander.</li>
+          </ul>
+        </div>
+
+        <!-- Downtime Procedure -->
+        <div class="bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-4 shadow-sm">
+          <div class="flex justify-between items-center border-b border-su-border dark:border-stone-700 pb-2 mb-3">
+            <h3 class="font-display font-bold text-lg uppercase tracking-wider text-su-orange">Downtime Procedure</h3>
+            <span class="font-mono text-xs text-stone-500">p. 227</span>
+          </div>
+          <div class="space-y-2 text-xs">
+            <div>
+              <span class="font-mono font-bold uppercase text-su-orange">Post-Session:</span>
+              <ol class="list-decimal list-inside mt-0.5 space-y-0.5 text-stone-700 dark:text-stone-300">
+                <li>Tally salvage &amp; calculate Scrap total.</li>
+                <li>Pay Upkeep &amp; Upgrade Crawler if enough paid.</li>
+                <li>Restore Mech SP/EP &amp; Pilot HP/AP; repair &amp; heal.</li>
+                <li>Trade Hall roll &amp; Scrap exchange.</li>
+                <li>Craft &amp; Customise Mechs (Chassis/Systems/Modules).</li>
+                <li>Train Pilot Abilities (+1 TP) &amp; obtain 1 Pilot Equipment.</li>
+              </ol>
+            </div>
+            <div class="pt-1 border-t border-su-border dark:border-stone-700">
+              <span class="font-mono font-bold uppercase text-su-orange">Pre-Session:</span>
+              <span class="text-stone-700 dark:text-stone-300"> Gather Cantina Rumours &amp; Prepare for the Salvage Run.</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    
+  </main>
+
+  <!-- Attribution Footer -->
+  <footer class="bg-su-charcoal text-stone-400 border-t-2 border-su-orange mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono">
+      <p>Based on <strong>Salvage Union Workshop Manual</strong> &copy; 2023 Leyline Press Ltd. (Aled Lawlor &amp; Panayiotis Lines).</p>
+      <p>Uses material from the Quest Creators Resource (CC BY 4.0).</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/common.js"></script>
+  <script src="js/roller.js"></script>
+</body>
+</html>

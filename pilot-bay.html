@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SALVAGE UNION // Pilot Bay</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Barlow Condensed, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            su: {
+              orange: '#E8652B',
+              orangeDark: '#C84E1A',
+              parchment: '#F4F0E8',
+              card: '#FAF8F3',
+              charcoal: '#1B1D1F',
+              steel: '#2A2E32',
+              rust: '#9A3B1B',
+              amber: '#D97706',
+              border: '#D5CEC0'
+            }
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'Impact', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-blueprint text-su-charcoal dark:text-stone-100 font-sans antialiased min-h-screen flex flex-col selection:bg-su-orange selection:text-white">
+
+  <!-- Toast Notification (replaces alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-su-charcoal text-white border-l-4 border-su-orange px-4 py-3 rounded shadow-xl font-mono text-sm flex items-center gap-2">
+    <span class="text-su-orange font-bold">●</span>
+    <span id="toast-msg">Copied to clipboard</span>
+  </div>
+
+  <!-- Top Hazard Bar -->
+  <div class="hazard-stripe h-2 w-full"></div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-40 bg-su-charcoal text-stone-100 border-b-2 border-su-orange shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-between py-3 gap-3">
+        <!-- Brand / Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-9 h-9 rounded bg-su-orange flex items-center justify-center font-display font-extrabold text-xl text-su-charcoal tracking-tighter shadow-inner">
+            SU
+          </div>
+          <div>
+            <h1 class="font-display font-extrabold text-2xl sm:text-3xl tracking-wider leading-none uppercase text-white group-hover:text-su-orange transition">
+              Salvage Union
+            </h1>
+            <p class="font-mono text-[10px] sm:text-xs text-su-orange tracking-widest uppercase">
+              Workshop Manual // Core Rules Ref &amp; Builder
+            </p>
+          </div>
+        </a>
+
+        <!-- Theme Toggle -->
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle" class="px-3 py-1.5 rounded bg-su-steel hover:bg-stone-700 border border-stone-600 text-xs font-mono uppercase tracking-wider text-stone-200 transition flex items-center gap-1.5" title="Toggle Workshop Light / Dark Mode">
+            <span id="theme-icon">☀</span>
+            <span id="theme-label" class="hidden sm:inline">Dark Mode</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex overflow-x-auto gap-1 pb-2 -mx-1 px-1 no-scrollbar" aria-label="Main Sections">
+        <a href="index.html" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-transparent text-stone-300 hover:text-white hover:bg-su-steel">
+          1. Quick Ref &amp; Roller
+        </a>
+        <a href="pilot-bay.html" aria-current="page" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-su-orange bg-su-orange text-su-charcoal">
+          2. Pilot Bay
+        </a>
+        <a href="mech-workshop.html" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-transparent text-stone-300 hover:text-white hover:bg-su-steel">
+          3. Mech Workshop
+        </a>
+        <a href="systems-modules.html" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-transparent text-stone-300 hover:text-white hover:bg-su-steel">
+          4. Systems &amp; Modules
+        </a>
+        <a href="setting-safety.html" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-transparent text-stone-300 hover:text-white hover:bg-su-steel">
+          5. Setting &amp; Safety
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 page-fade space-y-6">
+      
+      <!-- Top Row: Creation Checklist + Random Pilot Generator -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Pilot Creation Checklist -->
+        <div class="lg:col-span-5 bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-5 shadow-sm">
+          <div class="flex justify-between items-center border-b-2 border-su-orange pb-2 mb-4">
+            <h2 class="font-display font-bold text-2xl uppercase tracking-wider">Pilot Creation Checklist</h2>
+            <span class="font-mono text-xs text-stone-500">p. 18–20</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mb-4 text-center">
+            <div class="bg-su-charcoal text-white rounded p-2 border border-stone-700">
+              <div class="font-mono text-[10px] text-su-orange uppercase">Start HP</div>
+              <div class="font-display font-extrabold text-2xl">10</div>
+            </div>
+            <div class="bg-su-charcoal text-white rounded p-2 border border-stone-700">
+              <div class="font-mono text-[10px] text-su-orange uppercase">Start AP</div>
+              <div class="font-display font-extrabold text-2xl">5</div>
+            </div>
+            <div class="bg-su-charcoal text-white rounded p-2 border border-stone-700">
+              <div class="font-mono text-[10px] text-su-orange uppercase">Inv. Slots</div>
+              <div class="font-display font-extrabold text-2xl">6</div>
+            </div>
+          </div>
+          <ol class="space-y-2 text-xs sm:text-sm list-decimal list-inside">
+            <li><strong>Stats:</strong> 10 HP, 5 AP, 6 Inventory Slots (1 Scrap = 3 Slots).</li>
+            <li><strong>Class &amp; Ability:</strong> Choose 1 of 6 Core Classes &amp; 1 Starting Core Ability.</li>
+            <li><strong>Equipment:</strong> Pick <strong>2 pieces of Tech 1</strong> Pilot Equipment.</li>
+            <li><strong>Callsign:</strong> Choose or roll your Union Crawler nickname.</li>
+            <li><strong>Background:</strong> 1/Downtime re-roll when action aligns with Background.</li>
+            <li><strong>Keepsake:</strong> 1/Downtime re-roll when action aligns with Keepsake.</li>
+            <li><strong>Motto:</strong> 1/Downtime Free Action/Reaction — grant an <em>ally</em> a re-roll.</li>
+            <li><strong>Appearance:</strong> Describe features, clothing, gender &amp; pronouns.</li>
+          </ol>
+        </div>
+
+        <!-- Random Pilot Generator -->
+        <div class="lg:col-span-7 bg-su-charcoal text-stone-100 border-2 border-su-orange rounded-lg p-5 shadow-xl flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-700 pb-3 mb-4">
+              <div>
+                <h2 class="font-display font-bold text-2xl uppercase tracking-wider text-white">Random Pilot Generator</h2>
+                <p class="font-mono text-xs text-stone-400">Rolls on Official Core Manual Tables (p. 88–91)</p>
+              </div>
+              <div class="flex gap-2">
+                <button id="btn-gen-pilot" class="px-4 py-2 rounded bg-su-orange hover:bg-su-orangeDark text-su-charcoal font-display font-extrabold uppercase tracking-wider text-sm shadow transition">
+                  🎲 Generate All
+                </button>
+                <button id="btn-copy-pilot" class="px-3 py-2 rounded bg-su-steel hover:bg-stone-700 border border-stone-600 text-stone-200 font-mono text-xs uppercase transition">
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="pilot-gen-grid">
+              <!-- Generated fields injected by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pilot Classes Explorer -->
+      <div class="bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-su-orange pb-3 mb-4">
+          <div>
+            <h2 class="font-display font-bold text-2xl uppercase tracking-wider">Pilot Classes Explorer</h2>
+            <p class="text-xs text-stone-500 dark:text-stone-400">6 Core Classes &amp; 5 Hybrid Classes // Click a class to inspect Ability Trees</p>
+          </div>
+          <div class="flex gap-1 bg-stone-200 dark:bg-stone-800 p-1 rounded">
+            <button id="class-tab-core" class="px-3 py-1 rounded font-display font-bold uppercase text-sm bg-su-orange text-su-charcoal">Core Classes (6)</button>
+            <button id="class-tab-hybrid" class="px-3 py-1 rounded font-display font-bold uppercase text-sm text-stone-600 dark:text-stone-300 hover:text-su-charcoal dark:hover:text-white">Hybrid Classes (5)</button>
+          </div>
+        </div>
+
+        <!-- Class Selector Pills -->
+        <div id="class-pills" class="flex flex-wrap gap-2 mb-5"></div>
+
+        <!-- Class Detail View -->
+        <div id="class-detail" class="space-y-4"></div>
+      </div>
+
+      <!-- Pilot Equipment Catalog -->
+      <div class="bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-su-orange pb-3 mb-4">
+          <div>
+            <h2 class="font-display font-bold text-2xl uppercase tracking-wider">Pilot Equipment Catalog</h2>
+            <p class="text-xs text-stone-500 dark:text-stone-400">Tech Levels 1–6 (p. 78–87)</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="equip-search" type="text" placeholder="Search equipment..." class="px-3 py-1.5 rounded border border-su-border dark:border-stone-600 bg-white dark:bg-stone-900 text-sm focus:outline-none focus:border-su-orange">
+            <div id="equip-tech-filters" class="flex flex-wrap gap-1"></div>
+          </div>
+        </div>
+        <div id="equip-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+
+    
+  </main>
+
+  <!-- Attribution Footer -->
+  <footer class="bg-su-charcoal text-stone-400 border-t-2 border-su-orange mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono">
+      <p>Based on <strong>Salvage Union Workshop Manual</strong> &copy; 2023 Leyline Press Ltd. (Aled Lawlor &amp; Panayiotis Lines).</p>
+      <p>Uses material from the Quest Creators Resource (CC BY 4.0).</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/pilot.js"></script>
+</body>
+</html>
