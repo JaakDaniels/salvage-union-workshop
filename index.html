@@ -81,7 +81,7 @@
       <!-- Navigation Links -->
       <nav class="flex overflow-x-auto gap-1 pb-2 -mx-1 px-1 no-scrollbar" aria-label="Main Sections">
         <a href="index.html" aria-current="page" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-su-orange bg-su-orange text-su-charcoal">
-          1. Quick Ref &amp; Roller
+          1. Quick Reference
         </a>
         <a href="pilot-bay.html" class="whitespace-nowrap px-3.5 py-2 rounded-t font-display font-bold uppercase tracking-wider text-sm sm:text-base transition border-b-2 border-transparent text-stone-300 hover:text-white hover:bg-su-steel">
           2. Pilot Bay
@@ -102,76 +102,16 @@
   <!-- Main Content Area -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 page-fade space-y-6">
       
-      <!-- Interactive d20 & Push Simulator -->
-      <div class="bg-su-charcoal text-stone-100 rounded-lg border-2 border-su-orange shadow-xl overflow-hidden">
-        <div class="bg-su-steel px-5 py-3 border-b border-stone-700 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-su-orange animate-pulse"></span>
-            <h2 class="font-display font-bold text-xl uppercase tracking-wider">Core Mechanic &amp; Reactor Push Simulator</h2>
+      <!-- Core Reference Cards Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+
+        <!-- Core Mechanic Table -->
+        <div class="bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-4 shadow-sm">
+          <div class="flex justify-between items-center border-b border-su-border dark:border-stone-700 pb-2 mb-3">
+            <h3 class="font-display font-bold text-lg uppercase tracking-wider text-su-orange">Core Mechanic Table</h3>
+            <span class="font-mono text-xs text-stone-500">p. 232</span>
           </div>
-          <span class="font-mono text-xs text-stone-400">p. 232–235 // 1d20 Open Roll</span>
-        </div>
-
-        <div class="p-5 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Left: Controls & Die Display -->
-          <div class="lg:col-span-7 space-y-4">
-            <div class="flex flex-wrap items-center gap-4">
-              <div id="die-box" class="w-24 h-24 rounded-lg bg-stone-900 border-2 border-su-orange flex flex-col items-center justify-center shadow-inner shrink-0">
-                <span class="font-mono text-[10px] uppercase text-stone-400">d20</span>
-                <span id="die-value" class="font-display font-extrabold text-5xl text-white">--</span>
-              </div>
-
-              <div class="flex-1 min-w-[200px] space-y-2">
-                <div id="roll-badge" class="inline-block px-3 py-1 rounded font-display font-bold uppercase tracking-wider text-sm bg-stone-800 text-stone-300 border border-stone-600">
-                  Awaiting Roll
-                </div>
-                <p id="roll-desc" class="text-sm text-stone-300 leading-relaxed">
-                  Click <strong>Roll d20</strong> to resolve an uncertain action or attack. Mechs may <strong>Push</strong> once per roll (+2 Heat &amp; Heat Check).
-                </p>
-              </div>
-            </div>
-
-            <!-- Action Buttons -->
-            <div class="flex flex-wrap gap-3 pt-1">
-              <button id="btn-roll" class="px-5 py-2.5 rounded bg-su-orange hover:bg-su-orangeDark text-su-charcoal font-display font-extrabold uppercase tracking-wider text-lg shadow transition flex items-center gap-2">
-                <span>🎲</span> Roll d20
-              </button>
-              <button id="btn-push" disabled class="px-5 py-2.5 rounded bg-red-600 hover:bg-red-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-display font-extrabold uppercase tracking-wider text-lg shadow transition flex items-center gap-2">
-                <span>🔥</span> Push Reactor (+2 Heat)
-              </button>
-              <button id="btn-heat-check" class="px-4 py-2.5 rounded bg-su-steel hover:bg-stone-700 border border-stone-600 text-stone-200 font-mono text-xs uppercase tracking-wider transition">
-                Manual Heat Check
-              </button>
-            </div>
-
-            <!-- Heat Tracker -->
-            <div class="bg-stone-900/80 border border-stone-700 rounded-lg p-4 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-display font-bold uppercase tracking-wider text-sm text-su-orange">Mech Reactor Heat Tracker</span>
-                <div class="flex items-center gap-3 font-mono text-xs">
-                  <label class="flex items-center gap-1.5">
-                    <span class="text-stone-400">Heat:</span>
-                    <input id="input-heat" type="number" min="0" max="30" value="0" class="w-14 bg-stone-800 border border-stone-600 rounded px-2 py-1 text-white text-center font-bold">
-                  </label>
-                  <label class="flex items-center gap-1.5">
-                    <span class="text-stone-400">Cap:</span>
-                    <input id="input-heat-cap" type="number" min="1" max="30" value="8" class="w-14 bg-stone-800 border border-stone-600 rounded px-2 py-1 text-white text-center font-bold">
-                  </label>
-                  <button id="btn-vent-heat" class="px-2.5 py-1 rounded bg-sky-700 hover:bg-sky-600 text-white uppercase text-[11px] font-bold">Vent (0)</button>
-                </div>
-              </div>
-              <div class="w-full h-3 bg-stone-800 rounded-full overflow-hidden border border-stone-700">
-                <div id="heat-bar" class="h-full bg-gradient-to-r from-amber-500 to-red-600 transition-all duration-300" style="width: 0%"></div>
-              </div>
-              <div id="heat-check-output" class="hidden rounded p-3 text-xs font-mono border"></div>
-            </div>
-          </div>
-
-          <!-- Right: Core Mechanic Table & Push Order -->
-          <div class="lg:col-span-5 space-y-4">
-            <div class="bg-stone-900/70 rounded-lg border border-stone-700 p-4">
-              <h3 class="font-display font-bold uppercase tracking-wider text-su-orange text-sm mb-2">Core Mechanic Table (p. 232)</h3>
-              <ul class="space-y-1.5 text-xs">
+		    <ul class="space-y-1.5 text-xs">
                 <li class="flex gap-2"><span class="font-mono font-bold text-emerald-400 w-12 shrink-0">20</span><span><strong>Nailed It!</strong> Outstanding success + bonus (Attack: bonus or 2× DMG).</span></li>
                 <li class="flex gap-2"><span class="font-mono font-bold text-sky-400 w-12 shrink-0">11–19</span><span><strong>Success:</strong> Succeed without compromise (Attack: normal DMG).</span></li>
                 <li class="flex gap-2"><span class="font-mono font-bold text-amber-400 w-12 shrink-0">6–10</span><span><strong>Tough Choice:</strong> Success with consequences OR Failure without extra consequences.</span></li>
@@ -179,24 +119,23 @@
                 <li class="flex gap-2"><span class="font-mono font-bold text-red-400 w-12 shrink-0">1</span><span><strong>Cascade Failure:</strong> Severe setback. Attacks miss + suffer setback.</span></li>
               </ul>
             </div>
-
-            <div class="bg-stone-900/70 rounded-lg border border-stone-700 p-4">
-              <h3 class="font-display font-bold uppercase tracking-wider text-su-orange text-sm mb-2">5-Step Push Order (p. 233–234)</h3>
-              <ol class="list-decimal list-inside space-y-1 text-xs text-stone-300">
+		  
+        
+		<!-- 5-Step Push Order -->
+        <div class="bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-4 shadow-sm">
+          <div class="flex justify-between items-center border-b border-su-border dark:border-stone-700 pb-2 mb-3">
+            <h3 class="font-display font-bold text-lg uppercase tracking-wider text-su-orange">5-Step Push Order</h3>
+            <span class="font-mono text-xs text-stone-500">p. 233-234</span>
+          </div>
+              <ol class="list-decimal list-inside space-y-1 text-xs">
                 <li>Roll the die.</li>
                 <li>Decide to Push <em>before</em> Mediator describes consequences; re-roll &amp; accept 2nd result.</li>
                 <li>Resolve all effects of the roll.</li>
                 <li>Increase Heat by +2 (cannot exceed Heat Cap) and roll Heat Check (d20 &le; Heat fails; 20 always passes).</li>
                 <li>If Heat Check fails, roll on the <strong>Reactor Overload Table</strong>.</li>
               </ol>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Core Reference Cards Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        
+		</div>
+		
         <!-- Action Types -->
         <div class="bg-su-card dark:bg-su-charcoal border border-su-border dark:border-stone-700 rounded-lg p-4 shadow-sm">
           <div class="flex justify-between items-center border-b border-su-border dark:border-stone-700 pb-2 mb-3">
